@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <!-- Configuración de viewport y codificación para adaptabilidad y caracteres en español -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Interactivo (14 Páginas) - Centro Integral José María Córdoba IED</title>
+
+  <!-- Tipografía Inter para alta legibilidad -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS para diseño limpio, responsivo y de alto contraste -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js para gráficos interactivos de presupuesto y proyección a 3 años -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            uniminutoBlue: '#0F294A',
+            uniminutoGold: '#EAB308',
+            inclusiveTeal: '#0F766E',
+            surfaceLight: '#F8FAFC',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    /* Resaltado visual claro para elementos editables cuando el Modo Edición está activo */
+    body.edit-mode [data-editable="true"] {
+      outline: 2px dashed #0284C7;
+      outline-offset: 3px;
+      background-color: #F0F9FF;
+      border-radius: 0.375rem;
+      cursor: text;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+    }
+
+    body.edit-mode [data-editable="true"]:hover,
+    body.edit-mode [data-editable="true"]:focus {
+      outline: 2px solid #0369A1;
+      background-color: #E0F2FE;
+    }
+
+    /* Scrollbar sutil en índice lateral */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-1\.5{margin-top:0.375rem}.mb-1{margin-bottom:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-fit{height:-moz-fit-content;height:fit-content}.h-2{height:0.5rem}.h-6{height:1.5rem}.h-56{height:14rem}.h-60{height:15rem}.h-full{height:100%}.max-h-\[68vh\]{max-height:68vh}.max-h-60{max-height:15rem}.min-h-screen{min-height:100vh}.min-h-\[540px\]{min-height:540px}.w-full{width:100%}.w-2{width:0.5rem}.w-6{width:1.5rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-r-xl{border-top-right-radius:0.75rem;border-bottom-right-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-b-8{border-bottom-width:8px}.border-t-4{border-top-width:4px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-sky-700{--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.border-uniminutoGold{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-uniminutoBlue{--tw-border-opacity:1;border-color:rgb(15 41 74 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-teal-100{--tw-border-opacity:1;border-color:rgb(204 251 241 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-uniminutoBlue{--tw-bg-opacity:1;background-color:rgb(15 41 74 / var(--tw-bg-opacity, 1))}.bg-uniminutoGold{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-inclusiveTeal{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pr-2{padding-right:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-uniminutoBlue{--tw-text-opacity:1;color:rgb(15 41 74 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-inclusiveTeal{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950 *::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-950:hover{--tw-bg-opacity:1;background-color:rgb(23 37 84 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36 / var(--tw-ring-opacity, 1))}.focus\:ring-uniminutoBlue:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(15 41 74 / var(--tw-ring-opacity, 1))}.disabled\:bg-slate-300:disabled{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-baseline{align-items:baseline}.sm\:gap-3{gap:0.75rem}.sm\:p-4{padding:1rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-24{top:6rem}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:block{display:block}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-3{grid-column:span 3 / span 3}.xl\:col-span-9{grid-column:span 9 / span 9}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mb-2{margin-bottom:0.5rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-6{height:1.5rem}.h-fit{height:-moz-fit-content;height:fit-content}.h-full{height:100%}.h-2{height:0.5rem}.max-h-\[68vh\]{max-height:68vh}.min-h-screen{min-height:100vh}.min-h-\[540px\]{min-height:540px}.w-6{width:1.5rem}.w-full{width:100%}.w-2{width:0.5rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-b-8{border-bottom-width:8px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-sky-700{--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-uniminutoGold{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-uniminutoBlue{--tw-border-opacity:1;border-color:rgb(15 41 74 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-teal-200{--tw-border-opacity:1;border-color:rgb(153 246 228 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-sky-900{--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-uniminutoBlue{--tw-bg-opacity:1;background-color:rgb(15 41 74 / var(--tw-bg-opacity, 1))}.bg-uniminutoGold{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-inclusiveTeal{--tw-bg-opacity:1;background-color:rgb(15 118 110 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3{padding:0.75rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-2{padding-bottom:0.5rem}.pr-1{padding-right:0.25rem}.pt-2{padding-top:0.5rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-2xl{font-size:1.5rem;line-height:2rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-inclusiveTeal{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-uniminutoBlue{--tw-text-opacity:1;color:rgb(15 41 74 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-amber-200 *::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950 *::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.selection\:bg-amber-200::selection{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.selection\:text-slate-950::selection{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-950:hover{--tw-bg-opacity:1;background-color:rgb(23 37 84 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36 / var(--tw-ring-opacity, 1))}.focus\:ring-uniminutoBlue:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(15 41 74 / var(--tw-ring-opacity, 1))}.disabled\:bg-slate-300:disabled{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-8{padding:2rem}.sm\:p-4{padding:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-24{top:6rem}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:block{display:block}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:col-span-3{grid-column:span 3 / span 3}.xl\:col-span-9{grid-column:span 9 / span 9}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-950">
+
+  <!-- Barra Superior Institucional y Controles de Edición / Exportación -->
+  <header class="bg-uniminutoBlue text-white border-b-4 border-uniminutoGold sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="toggleSidebarBtn" type="button" class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Abrir o cerrar índice de páginas">
+          ☰
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-uniminutoGold text-slate-950">
+              UNIMINUTO · NRC 70476
+            </span>
+            <span id="pageIndicatorTop" class="text-xs sm:text-sm font-semibold text-amber-200">Página 4 de 14</span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold truncate mt-0.5">
+            Portafolio Educativo Inclusivo · Centro Integral José María Córdoba IED
+          </h1>
+        </div>
+      </div>
+
+      <!-- Botones de Modo Edición, Guardado Local y Exportación -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="editModeBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow transition flex items-center gap-1.5">
+          <span id="editModeIcon">✏️</span>
+          <span id="editModeLabel">Modo Edición: OFF</span>
+        </button>
+
+        <button id="saveLocalBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition" title="Guardar cambios en el navegador (localStorage)">
+          💾 Guardar
+        </button>
+
+        <button id="exportHtmlBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow transition" title="Descargar portafolio completo en HTML">
+          ⬇️ HTML
+        </button>
+
+        <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition" title="Exportar contenidos editados en JSON">
+          { } JSON
+        </button>
+
+        <button id="resetDefaultBtn" type="button" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-700 hover:bg-slate-600 text-slate-100 border border-slate-500 transition" title="Restaurar valores originales">
+          ↺ Restaurar
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner informativo cuando está activo el Modo Edición -->
+    <div id="editBanner" class="bg-sky-900 border-t border-sky-700 px-4 py-2 text-xs sm:text-sm text-sky-100 hidden">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <strong>Modo Edición activo:</strong> Haz clic sobre cualquier texto, cifra, tabla o título con borde punteado para modificarlo directamente. Recuerda pulsar <strong>Guardar</strong> o descargar tu <strong>HTML / JSON</strong>.
+        </span>
+        <span id="lastSavedText" class="text-amber-300 font-medium">Guardado a las 06:38 p. m.</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Caja de notificaciones no intrusiva (reemplaza alert/confirm) -->
+  <div id="toastMessage" class="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white border-l-4 border-amber-400 px-4 py-3 rounded-xl shadow-2xl text-sm hidden">
+    <div class="flex items-start justify-between gap-3">
+      <p id="toastText" class="leading-snug">Cambios guardados en el navegador (localStorage).</p>
+      <button id="closeToastBtn" type="button" class="text-slate-400 hover:text-white font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal: Índice Lateral (14 páginas) + Diapositiva Activa -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Barra Lateral / Índice de 14 Páginas -->
+    <aside id="sidebarNav" class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 h-fit lg:sticky lg:top-24 lg:block">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200">
+        <h2 class="text-sm font-extrabold uppercase tracking-wide text-uniminutoBlue">
+          Índice del Portafolio (1–14)
+        </h2>
+        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+          14 Pág.
+        </span>
+      </div>
+
+      <nav id="pageIndexList" aria-label="Navegación de 14 páginas" class="space-y-1 max-h-[68vh] overflow-y-auto custom-scroll pr-1"><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">1</span>
+          <span class="truncate">Portada</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">2</span>
+          <span class="truncate">Introducción</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">3</span>
+          <span class="truncate">Diagnóstico Tunjuelito</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition bg-uniminutoBlue text-white font-bold shadow-sm">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-uniminutoGold text-slate-950">4</span>
+          <span class="truncate">Líneas Formativas y Aspectos Técnicos</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">5</span>
+          <span class="truncate">Marco Normativo</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">6</span>
+          <span class="truncate">Impacto Social y Alianzas</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">7</span>
+          <span class="truncate">Metodología y Presupuesto Año 1</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">8</span>
+          <span class="truncate">Proyección Financiera 3 Años</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">9</span>
+          <span class="truncate">Estrategia de Financiación</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">10</span>
+          <span class="truncate">Planificación, Contratación y Oportunidades</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">11</span>
+          <span class="truncate">Control, Seguimiento y Rendición</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">12</span>
+          <span class="truncate">Viabilidad Integral</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">13</span>
+          <span class="truncate">Video de Presentación Final</span>
+        </button><button type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition text-slate-700 hover:bg-slate-100 font-medium">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 bg-slate-200 text-slate-800">14</span>
+          <span class="truncate">Conclusiones y Referencias</span>
+        </button></nav>
+    </aside>
+
+    <!-- Área Central de la Diapositiva / Página -->
+    <main class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4 min-w-0">
+      <!-- Contenedor de la página renderizada -->
+      <section id="slideContainer" class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 min-h-[540px] flex flex-col justify-between" aria-live="polite">
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              <span data-editable="true" data-path="badge" class="">PÁGINA 4 · ASPECTOS TÉCNICOS Y DIVERSIFICACIÓN CURRICULAR</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              <span data-editable="true" data-path="title" class="">Líneas Formativas y Aspectos Técnicos del Proyecto</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              <span data-editable="true" data-path="intro" class="">Retomando los componentes técnicos del proyecto, la propuesta diversifica la educación media vocacional mediante cuatro líneas formativas accesibles, respaldadas por apoyos técnicos y articulación con el PEI y PIAR:</span>
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <h3 class="font-bold text-uniminutoBlue text-sm sm:text-base"><span data-editable="true" data-path="lines.0.name" class="">1. Artesanías y manualidades táctiles</span></h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed"><span data-editable="true" data-path="lines.0.detail" class="">Diseño y elaboración en telares, hilos, cuero sintético y arcilla mediante guías táctiles, plantillas y moldes de alto relieve.</span></p>
+                </div>
+              
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <h3 class="font-bold text-uniminutoBlue text-sm sm:text-base"><span data-editable="true" data-path="lines.1.name" class="">2. Panadería, repostería y gastronomía adaptada</span></h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed"><span data-editable="true" data-path="lines.1.detail" class="">Formación culinaria en unidades productivas adaptadas con básculas parlantes, medidores táctiles y protocolos seguros.</span></p>
+                </div>
+              
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <h3 class="font-bold text-uniminutoBlue text-sm sm:text-base"><span data-editable="true" data-path="lines.2.name" class="">3. Servicio al cliente, telemercadeo y gestión administrativa</span></h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed"><span data-editable="true" data-path="lines.2.detail" class="">Habilidades comunicativas, gestión documental accesible y atención telefónica asistida por lectores de pantalla y diademas con cancelación de ruido.</span></p>
+                </div>
+              
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <h3 class="font-bold text-uniminutoBlue text-sm sm:text-base"><span data-editable="true" data-path="lines.3.name" class="">4. Competencias digitales y tiflotecnología</span></h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed"><span data-editable="true" data-path="lines.3.detail" class="">Uso autónomo de lectores de pantalla (JAWS, NVDA), magnificadores (ZoomText), impresión Braille interpunto y ofimática accesible.</span></p>
+                </div>
+              
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-sm text-slate-800">
+              <span data-editable="true" data-path="technicalNotes" class="">Aspectos técnicos clave: Especificaciones técnicas de accesibilidad en equipos y software, capacitación docente en Diseño Universal para el Aprendizaje (DUA) y didáctica táctil, y ejecución en 5 etapas (planeación, gestión de alianzas, contratación bajo FSE, implementación pedagógica y seguimiento).</span>
+            </div>
+          </div>
+        </section>
+
+      <!-- Barra inferior de navegación Anterior / Siguiente y selector rápido -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <button id="prevPageBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 disabled:text-slate-500 text-white transition flex items-center gap-2">
+          <span>← Anterior</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+          <label for="quickPageSelect" class="sr-only">Ir directamente a la página</label>
+          <span>Ir a:</span>
+          <select id="quickPageSelect" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-uniminutoBlue"><option value="1">Pág. 1 — Portada</option><option value="2">Pág. 2 — Introducción</option><option value="3">Pág. 3 — Diagnóstico Tunjuelito</option><option value="4">Pág. 4 — Líneas Formativas y Aspectos Técnicos</option><option value="5">Pág. 5 — Marco Normativo</option><option value="6">Pág. 6 — Impacto Social y Alianzas</option><option value="7">Pág. 7 — Metodología y Presupuesto Año 1</option><option value="8">Pág. 8 — Proyección Financiera 3 Años</option><option value="9">Pág. 9 — Estrategia de Financiación</option><option value="10">Pág. 10 — Planificación, Contratación y Oportunidades</option><option value="11">Pág. 11 — Control, Seguimiento y Rendición</option><option value="12">Pág. 12 — Viabilidad Integral</option><option value="13">Pág. 13 — Video de Presentación Final</option><option value="14">Pág. 14 — Conclusiones y Referencias</option></select>
+        </div>
+
+        <button id="nextPageBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-uniminutoBlue hover:bg-blue-950 disabled:bg-slate-300 disabled:text-slate-500 text-white transition flex items-center gap-2">
+          <span>Siguiente →</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ESTRUCTURA DE DATOS INICIAL (14 PÁGINAS COMPLETAS DEL PROYECTO)
+    // =========================================================================
+    const STORAGE_KEY = 'portafolio_uniminuto_nrc70476_14pag_v1';
+    const VIDEO_STORAGE_KEY = 'portafolio_uniminuto_nrc70476_video_v1';
+
+    const DEFAULT_PAGES = [{"id":1,"navTitle":"Portada","badge":"PÁGINA 1 · PORTADA INSTITUCIONAL","title":"Hacia la Accesibilidad y Diversificación Curricular de la Educación Media para Estudiantes con Discapacidad Visual: Gestión Financiera, Sostenibilidad e Impacto Social en el Centro Integral José María Córdoba IED","subtitle":"Proyecto Integrador · Gerencia de Proyectos Educativos (Código NRC – 70476)","institution":"Corporación Universitaria Minuto de Dios – UNIMINUTO","program":"Maestría en Gerencia de las Instituciones Educativas","teacher":"Jorge Alexander Ortiz Bernal","datePlace":"Bogotá D.C., Colombia · Diciembre 7 del 2026","members":["Janeth Alejandra Moreno Beltrán — ID 1114072","Eliana Milena Ortiz Gómez — ID 1114498","Rosse Mary Torres Leguizamón — ID 1114075","Brayan Steven Yaya Vargas — ID 639324"]},{"id":2,"navTitle":"Introducción","badge":"PÁGINA 2 · INTRODUCCIÓN","title":"Introducción al Proyecto Integrador","lead":"La gestión de proyectos educativos articula el Proyecto Educativo Institucional (PEI), las capacidades organizacionales y los recursos disponibles para responder con pertinencia a las necesidades reales de la comunidad escolar y del territorio.","cards":[{"heading":"Brecha en Educación Media","text":"En el Centro Integral José María Córdoba IED (localidad de Tunjuelito, Bogotá D.C.), la oferta de educación media articulada se ha centrado en profundización gráfica y redes de computadores, áreas de alto componente visual sin adaptaciones previas."},{"heading":"De los PIAR a la Práctica Formativa","text":"Aunque existen avances en la implementación del Decreto 1421 de 2017 y los Planes Individuales de Ajustes Razonables (PIAR), se requiere consolidar rutas técnicas accesibles, tiflotecnología y unidades productivas inclusivas."},{"heading":"Enfoque Integral (Técnico, Financiero y Social)","text":"Esta propuesta integra diagnóstico territorial, diversificación curricular, presupuesto estructurado, proyección financiera a tres años, análisis de fuentes de financiación y evaluación del impacto social."}]},{"id":3,"navTitle":"Diagnóstico Tunjuelito","badge":"PÁGINA 3 · DIAGNÓSTICO Y CONTEXTO TERRITORIAL","title":"Diagnóstico del Entorno Social y Necesidades del Contexto (Tunjuelito)","intro":"El Centro Integral José María Córdoba IED funciona en el sector de El Tunal (localidad de Tunjuelito, Bogotá D.C.) con jornadas mañana, tarde y noche, articulándose con iniciativas distritales como las Manzanas del Cuidado.","metrics":[{"label":"ESTUDIANTES CON DISCAPACIDAD EN COLEGIOS DISTRITALES (TUNJUELITO)","value":"607","note":"Reportes SED / SIMAT"},{"label":"OFERTA EDUCATIVA LOCAL EN TUNJUELITO","value":"12 Dist. / 43 Priv.","note":"Colegios distritales y privados (SED, 2024)"},{"label":"COBERTURA INICIAL PREVISTA DEL PROYECTO","value":"25 Estudiantes","note":"Discapacidad visual y múltiple en media"},{"label":"INVERSIÓN ANUAL ESTIMADA POR ESTUDIANTE","value":"$2.642.000 COP","note":"$264.200 COP mensuales (10 meses)"}],"findings":"El diagnóstico evidencia que la homogeneidad sensorial asumida por las áreas técnicas tradicionales limita la permanencia y proyección laboral de los jóvenes con discapacidad visual y múltiple, demandando metodologías accesibles, materiales táctiles y alianzas locales."},{"id":4,"navTitle":"Líneas Formativas y Aspectos Técnicos","badge":"PÁGINA 4 · ASPECTOS TÉCNICOS Y DIVERSIFICACIÓN CURRICULAR","title":"Líneas Formativas y Aspectos Técnicos del Proyecto","intro":"Retomando los componentes técnicos del proyecto, la propuesta diversifica la educación media vocacional mediante cuatro líneas formativas accesibles, respaldadas por apoyos técnicos y articulación con el PEI y PIAR:","lines":[{"name":"1. Artesanías y manualidades táctiles","detail":"Diseño y elaboración en telares, hilos, cuero sintético y arcilla mediante guías táctiles, plantillas y moldes de alto relieve."},{"name":"2. Panadería, repostería y gastronomía adaptada","detail":"Formación culinaria en unidades productivas adaptadas con básculas parlantes, medidores táctiles y protocolos seguros."},{"name":"3. Servicio al cliente, telemercadeo y gestión administrativa","detail":"Habilidades comunicativas, gestión documental accesible y atención telefónica asistida por lectores de pantalla y diademas con cancelación de ruido."},{"name":"4. Competencias digitales y tiflotecnología","detail":"Uso autónomo de lectores de pantalla (JAWS, NVDA), magnificadores (ZoomText), impresión Braille interpunto y ofimática accesible."}],"technicalNotes":"Aspectos técnicos clave: Especificaciones técnicas de accesibilidad en equipos y software, capacitación docente en Diseño Universal para el Aprendizaje (DUA) y didáctica táctil, y ejecución en 5 etapas (planeación, gestión de alianzas, contratación bajo FSE, implementación pedagógica y seguimiento)."},{"id":5,"navTitle":"Marco Normativo","badge":"PÁGINA 5 · MARCO NORMATIVO Y DE GESTIÓN PÚBLICA","title":"Marco Normativo que Enmarca el Proyecto Educativo","intro":"Al tratarse de una institución educativa oficial del Distrito Capital, la formulación, contratación y ejecución financiera del proyecto se rigen por las siguientes disposiciones:","norms":[{"code":"Ley 115 de 1994","desc":"Ley General de Educación (Título III, Cap. 1): integra la educación para personas con limitaciones sensoriales al servicio público educativo y ordena adecuación curricular y organizacional."},{"code":"Ley 715 de 2001 y Decretos 4791/2008 y 1075/2015","desc":"Reglamentan los Fondos de Servicios Educativos (FSE), las facultades del Consejo Directivo para aprobar el presupuesto y la ordenación del gasto por parte de la rectoría."},{"code":"Ley Estatutaria 1618 de 2013","desc":"Garantiza el ejercicio pleno de los derechos de las personas con discapacidad e impone deberes de asignación presupuestal y técnica para eliminar barreras."},{"code":"Decreto 1421 de 2017","desc":"Reglamenta la educación inclusiva (DUA y PIAR) y establece el giro adicional del 20% por estudiante con discapacidad reportado en el SIMAT para apoyos pedagógicos y tecnológicos."},{"code":"Ley 1680 de 2013","desc":"Garantiza el acceso autónomo de personas ciegas y con baja visión a las TIC mediante lectores de pantalla y software magnificador."},{"code":"Manual de Contratación del FSE y PEI","desc":"Regulan procesos de compra, idoneidad de proveedores, garantías, convenios y administración de unidades productivas escolares."}]},{"id":6,"navTitle":"Impacto Social y Alianzas","badge":"PÁGINA 6 · IMPACTO SOCIAL Y ALIANZAS ESTRATÉGICAS","title":"Perspectiva Social y Ecosistema de Alianzas","socialImpacts":["Equidad y permanencia escolar: Reduce el riesgo de deserción en grados décimo y undécimo al ofrecer una media técnica inclusiva para los 25 estudiantes previstos y aportar a la atención de los 607 estudiantes con discapacidad en colegios distritales de Tunjuelito.","Vida independiente e inclusión sociolaboral: Desarrolla competencias prácticas y de emprendimiento para avanzar hacia la autonomía económica, superando modelos asistenciales.","Tejido comunitario y economía solidaria: Integra familias, cuidadores y programas como las Manzanas del Cuidado en ferias y redes locales de economía solidaria.","Referente replicable: Fortalece las capacidades organizacionales del colegio para inspirar prácticas inclusivas en las 12 instituciones educativas distritales de la localidad."],"allies":[{"name":"SENA","role":"Formación complementaria y titulada, instructores especializados y currículos flexibles."},{"name":"Fundación Ideal","role":"Habilitación sociocupacional y diseño metodológico de unidades productivas adaptadas."},{"name":"Fundación CREINSER","role":"Proyectos productivos escolares y fortalecimiento de economía solidaria inclusiva."},{"name":"INCI y Alcaldía Local de Tunjuelito","role":"Apoyo tiflotécnico, convocatorias públicas, espacios comunitarios y ferias."}]},{"id":7,"navTitle":"Metodología y Presupuesto Año 1","badge":"PÁGINA 7 · METODOLOGÍA Y PRESUPUESTO AÑO 1","title":"Metodología Presupuestal y Presupuesto Año 1 ($66.050.000 COP)","methodologyText":"Se combina Presupuesto Base Cero (PBC)—justificando cada rubro desde cero para 10 meses efectivos ante la ausencia de históricos en media técnica adaptada para discapacidad visual—con Presupuesto por Programas y Resultados (PPR) vinculado a metas verificables para 25 estudiantes.","summaryStats":[{"label":"PRESUPUESTO TOTAL AÑO 1","val":"$66.050.000 COP"},{"label":"EQUIPAMIENTO / CAPEX (35,6%)","val":"$23.500.000 COP"},{"label":"OPERACIÓN Y TALENTO / OPEX (64,4%)","val":"$42.550.000 COP"},{"label":"COSTO ANUAL POR ESTUDIANTE","val":"$2.642.000 COP"}],"budgetRows":[{"cat":"Talento Humano","item":"Talleristas en tiflotecnología y lector de pantalla (200 h)","sub":"$13.000.000","src":"Convenio SENA / SED"},{"cat":"Talento Humano","item":"Asesoría técnica en unidades productivas adaptadas (10 mes)","sub":"$8.000.000","src":"Fundación Ideal / CREINSER"},{"cat":"Talento Humano","item":"Capacitación docente en DUA, PIAR y didáctica táctil (4 jor)","sub":"$2.400.000","src":"FSE - Formación Docente"},{"cat":"Equipamiento (CapEx)","item":"Impresora Braille interpunto y mantenimiento inicial (1 eq)","sub":"$14.500.000","src":"Convocatoria Inclusión / INCI"},{"cat":"Equipamiento (CapEx)","item":"Licencias lector de pantalla/magnificador JAWS/ZoomText (8 est)","sub":"$3.600.000","src":"FSE / SED"},{"cat":"Equipamiento (CapEx)","item":"Kits adaptados panadería y gastronomía — básculas parlantes (2 kits)","sub":"$3.600.000","src":"FSE / Alianza SENA"},{"cat":"Equipamiento (CapEx)","item":"Diademas con cancelación de ruido — servicio al cliente (10 und)","sub":"$1.800.000","src":"FSE"},{"cat":"Materiales e Insumos","item":"Insumos panadería, repostería y gastronomía (10 mes)","sub":"$6.500.000","src":"FSE / Fondo Rotatorio"},{"cat":"Materiales e Insumos","item":"Insumos artesanías y manualidades táctiles — telares, hilos (10 mes)","sub":"$4.800.000","src":"FSE / Fondo Rotatorio"},{"cat":"Materiales e Insumos","item":"Papel especial Braille, acetatos y alto relieve (10 mes)","sub":"$3.200.000","src":"FSE - Material Didáctico"},{"cat":"Gestión y Emprendimiento","item":"Realización de 2 ferias escolares de economía solidaria","sub":"$2.400.000","src":"Alcaldía Local / CREINSER"},{"cat":"Gestión y Emprendimiento","item":"Imprevistos y reserva de contingencia (5,6% operativo)","sub":"$2.250.000","src":"FSE"}]},{"id":8,"navTitle":"Proyección Financiera 3 Años","badge":"PÁGINA 8 · PROYECCIÓN FINANCIERA A 3 AÑOS","title":"Proyección Financiera a 3 Años e Indicadores de Viabilidad","assumptions":"Proyección a 3 años con IPC estimado del 4,5% anual sobre costos operativos recurrentes; en Años 2 y 3 no se repite la compra mayor de equipos, asignando un 10% indexado sobre la inversión inicial para mantenimiento preventivo y reposición menor.","projectionRows":[{"concept":"Inversión en Equipamiento (CapEx)","y1":"$23.500.000","y2":"$2.455.750","y3":"$2.566.259","tot":"$28.522.009"},{"concept":"Costos Operativos y Talento Humano (OpEx)","y1":"$42.550.000","y2":"$44.464.750","y3":"$46.465.664","tot":"$133.480.414"},{"concept":"TOTAL COSTOS ESTIMADOS","y1":"$66.050.000","y2":"$46.920.500","y3":"$49.031.923","tot":"$162.002.423"},{"concept":"Transferencias FSE / Recursos Inclusión SED","y1":"$24.500.000","y2":"$17.765.000","y3":"$18.564.425","tot":"$60.829.425"},{"concept":"Cofinanciación Aliados (SENA, Ideal, CREINSER)","y1":"$28.500.000","y2":"$16.720.000","y3":"$17.472.400","tot":"$62.692.400"},{"concept":"Ingresos Autogestión Unidades Productivas","y1":"$14.000.000","y2":"$17.500.000","y3":"$22.000.000","tot":"$53.500.000"},{"concept":"TOTAL INGRESOS / RECURSOS ESTIMADOS","y1":"$67.000.000","y2":"$51.985.000","y3":"$58.036.825","tot":"$177.021.825"},{"concept":"FLUJO NETO DE EFECTIVO ANUAL","y1":"+$950.000","y2":"+$5.064.500","y3":"+$9.004.902","tot":"+$15.019.402"}],"kpis":[{"label":"VAN a 3 años (Tasa social DNP 9%)","value":"+$12.087.685 COP"},{"label":"Relación Beneficio-Costo (RBC)","value":"1,09"},{"label":"Autosostenibilidad (Año 1 → Año 3)","value":"21,2% → 44,9%"}]},{"id":9,"navTitle":"Estrategia de Financiación","badge":"PÁGINA 9 · ESTRATEGIA DE FINANCIACIÓN INTERNA Y EXTERNA","title":"Estrategia de Financiación: Cofinanciación Mixta","strategySummary":"El proyecto adopta una estrategia de cofinanciación mixta que articula fuentes internas, cooperación externa y autogestión de unidades productivas escolares. Para una institución educativa oficial, no se priorizan préstamos ni endeudamiento, evitando compromisos financieros ajenos a su naturaleza y competencias.","internalSources":[{"source":"Presupuesto FSE y Recursos de Inclusión","adv":"Programación institucional y alineación con necesidades reales.","lim":"Disponibilidad limitada y sujeta a priorización y aprobación presupuestal."},{"source":"Proyectos de Media Técnica y Formación Docente","adv":"Integra la accesibilidad en la planeación y mejora continua.","lim":"Solo pueden usarse rubros compatibles con el objeto y autorizados."},{"source":"Autogestión de Unidades Productivas","adv":"Genera recursos para reponer insumos y fomenta el emprendimiento.","lim":"Variable según producción, ferias y demanda; no debe asumirse garantizada."}],"externalSources":[{"source":"SED, INCI y Alcaldía Local / Convocatorias","adv":"Apoyan dotación tiflotécnica (CapEx) y pertinencia territorial.","lim":"Sujetas a requisitos, fechas de apertura y tiempos de desembolso."},{"source":"SENA, Fundación Ideal y Fundación CREINSER","adv":"Aportan instructores, metodologías, asesoría y economía solidaria.","lim":"Requieren concertación, cronogramas y formalización de acuerdos."},{"source":"Donaciones y Patrocinios","adv":"Complementan insumos, licencias o logística de ferias sin cargar al FSE.","lim":"Aportes voluntarios y variables; exigen registro y aceptación formal."}]},{"id":10,"navTitle":"Planificación, Contratación y Oportunidades","badge":"PÁGINA 10 · PLANIFICACIÓN, CONTRATACIÓN Y GESTIÓN DE OPORTUNIDADES","title":"Planificación Estratégica, Contratación y Búsqueda de Oportunidades","stages":[{"step":"1. Planeación y Aprobación","desc":"Revisar PEI, proyectos institucionales y plan de compras; priorizar necesidades de los 25 estudiantes; presentar a rectoría y Consejo Directivo. Evidencias: plan de trabajo, presupuesto ajustado, actas y cronograma."},{"step":"2. Gestión de Fuentes y Alianzas","desc":"Definir rubros del FSE, gestionar ante SED, SENA, INCI, Alcaldía Local, fundaciones y donantes. Evidencias: solicitudes, cartas de intención, convenios y matriz de fuentes."},{"step":"3. Contratación y Adquisición","desc":"Establecer especificaciones técnicas de accesibilidad y contratar conforme al Manual de Contratación del FSE. Evidencias: estudios de necesidad, cotizaciones, contratos, facturas y actas de recibo."},{"step":"4. Implementación Pedagógica","desc":"Ejecutar cualificación docente y talleres en las 4 líneas formativas con ajustes razonables. Evidencias: asistencia, planeaciones, inventarios y seguimiento estudiantil."},{"step":"5. Seguimiento y Sostenibilidad","desc":"Evaluar ejecución presupuestal, mantenimiento de equipos, insumos e ingresos productivos. Evidencias: informes trimestrales, balance anual, inventario y plan de continuidad."}],"opportunities":"Gestión continua de oportunidades: consulta periódica de convocatorias públicas (SED, INCI, Alcaldía Local), portafolio de cooperación técnica para SENA/Ideal/CREINSER, carpeta breve de donaciones/patrocinios con reconocimiento institucional y organización de ferias escolares de economía solidaria."},{"id":11,"navTitle":"Control, Seguimiento y Rendición","badge":"PÁGINA 11 · CONTROL FINANCIERO, EVALUACIÓN Y RENDICIÓN DE CUENTAS","title":"Control, Seguimiento y Rendición de Cuentas","intro":"Apoyado en centros de costo y Gestión del Valor Ganado (EVM), el seguimiento verifica tanto el rigor financiero como la eliminación efectiva de barreras de accesibilidad y participación:","mechanisms":[{"name":"Contabilidad por Centros de Costo y Control Trimestral","detail":"Centro de costos específico en el FSE y revisión trimestral comparando presupuestado, comprometido y ejecutado; se activan alertas y medidas correctivas si la variación supera el 5%.","supports":"Informes trimestrales, comprobantes, facturas y matriz de seguimiento."},{"name":"Verificación de Adquisiciones y Aportes","detail":"Comprobación de especificaciones de accesibilidad en equipos/insumos y registro formal de aportes en especie o cooperación.","supports":"Actas de recibo, inventario actualizado, garantías y certificaciones."},{"name":"Evaluación Pedagógica Semestral","detail":"Revisión de asistencia, uso de materiales accesibles, avance en las 4 líneas formativas y funcionamiento de recursos tiflotecnológicos.","supports":"Informe pedagógico, registros de participación y retroalimentación de estudiantes y docentes."},{"name":"Rendición de Cuentas Semestral y Anual","detail":"Presentación transparente de resultados financieros y pedagógicos ante el Consejo Directivo y aliados estratégicos para decisiones de la siguiente vigencia.","supports":"Informe semestral, balance anual, actas y plan de mejora."}]},{"id":12,"navTitle":"Viabilidad Integral","badge":"PÁGINA 12 · JUSTIFICACIÓN Y VIABILIDAD INTEGRAL","title":"Argumentación sobre la Viabilidad del Proyecto","intro":"La viabilidad del proyecto se sustenta en la convergencia de sus dimensiones social, financiera y normativa, bajo una gestión responsable de recursos y alianzas:","pillars":[{"title":"Viabilidad Social","body":"Atiende una necesidad urgente de accesibilidad en la educación media de Tunjuelito (607 estudiantes con discapacidad en colegios distritales; 25 estudiantes previstos inicialmente), promueve la permanencia escolar, fortalece competencias para la autonomía y el emprendimiento, y articula familias y actores comunitarios."},{"title":"Viabilidad Financiera","body":"Con una inversión inicial de $66.050.000 COP y proyección a 3 años de $162.002.423 COP en costos frente a $177.021.825 COP en recursos/ingresos, arroja un VAN positivo de +$12.087.685 COP, una RBC de 1,09 (tasa social DNP 9%) y una autosostenibilidad creciente de las unidades productivas del 21,2% al 44,9%, sin depender de endeudamiento ni sobrecargar el gasto ordinario."},{"title":"Viabilidad Normativa","body":"Se respalda en la Ley 115 de 1994, la Ley 715 de 2001, los Decretos 4791 de 2008 y 1075 de 2015, la Ley Estatutaria 1618 de 2013, el Decreto 1421 de 2017, la Ley 1680 de 2013 y el Manual de Contratación del FSE, asegurando legalidad presupuestal, ajustes razonables y compras transparentes."}],"condition":"Condición clave: La materialización plena de estas proyecciones exige confirmar oportunamente la disponibilidad presupuestal, formalizar los convenios interinstitucionales y sostener el control trimestral y la evaluación pedagógica."},{"id":13,"navTitle":"Video de Presentación Final","badge":"PÁGINA 13 · VIDEO DE PRESENTACIÓN FINAL (10 A 15 MINUTOS)","title":"Presentación Final en Video (Duración: 10 a 15 Minutos)","description":"Integra aquí el video grupal de sustentación (entre 10 y 15 minutos) mediante un enlace de YouTube o Google Drive, o cargando un archivo de video local desde tu equipo. El video debe abordar aspectos técnicos, normativos y sociales, estrategia y fuentes de financiación, viabilidad integral y conclusión.","checklist":["Duración entre 10 y 15 minutos.","Aspectos técnicos y 4 líneas formativas.","Aspectos normativos y sociales del contexto.","Estrategia de cofinanciación mixta y fuentes.","Viabilidad integral (social, financiera y normativa) y conclusión."]},{"id":14,"navTitle":"Conclusiones y Referencias","badge":"PÁGINA 14 · CONCLUSIONES Y REFERENCIAS (NORMAS APA)","title":"Conclusiones y Referencias Bibliográficas","conclusions":["Consolidar un proyecto educativo inclusivo requiere articular la planeación técnica y curricular con una estrategia financiera realista y sostenible, evitando trasladar todo el peso al presupuesto ordinario.","La cofinanciación mixta—combinando recursos públicos del FSE y la Secretaría de Educación, cooperación de aliados como SENA, Fundación Ideal y Fundación CREINSER, convocatorias y autogestión de unidades productivas—fortalece la continuidad del proyecto.","Evaluar proyectos educativos desde las perspectivas financiera y social, respaldado por seguimiento trimestral, evaluación pedagógica y rendición de cuentas, es fundamental para liderar instituciones educativas equitativas y transformadoras."],"references":["Álvarez, M. (2015). Capacidades organizacionales y gestión de proyectos educativos en contextos de diversidad. Editorial Magisterio.","Arenas, J., Claver, J., & Sebastián, M. (2017). Oficina técnica y proyectos (pp. 142–174). Universidad Nacional de Educación a Distancia.","Centro Integral José María Córdoba IED. (2023). Proyecto Educativo Institucional (PEI). Secretaría de Educación del Distrito. https://redacademica.edu.co/sites/default/files/2023-05/PEI%20%20AJUSTADO%20DEF%20JMC%20%281%29.pdf","Congreso de la República de Colombia. (1994). Ley 115 de 1994. Por la cual se expide la ley general de educación. Diario Oficial No. 41.214.","Congreso de la República de Colombia. (2001). Ley 715 de 2001. Por la cual se dictan normas orgánicas en materia de recursos y competencias. Diario Oficial No. 44.654.","Congreso de la República de Colombia. (2013a). Ley Estatutaria 1618 de 2013. Por medio de la cual se establecen las disposiciones para garantizar el pleno ejercicio de los derechos de las personas con discapacidad. Diario Oficial No. 48.717.","Congreso de la República de Colombia. (2013b). Ley 1680 de 2013. Por la cual se garantiza a las personas ciegas y con baja visión, el acceso a la información, a las comunicaciones, al conocimiento y a las tecnologías de la información y de las comunicaciones. Diario Oficial No. 48.980.","Cruz, R., Martínez, L., & Gómez, P. (2020). Formulación y evaluación social de proyectos educativos: Diagnóstico territorial y alianzas estratégicas. Ediciones Universidad Cooperativa.","Fundación CREINSER. (2025). Programas de educación, formación e inclusión laboral y productiva. https://fundacioncreinser.com/","Fundación Ideal. (2025). Formación e inclusión laboral de personas con discapacidad. https://fundacionideal.co/","Ginevri, W., & Trilling, B. (2017). Bringing project management to schools, educators, and students. En Project management for education: The bridge to 21st century learning (pp. 1–6). Project Management Institute.","Ministerio de Educación Nacional. (2008). Decreto 4791 de 2008. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34420","Ministerio de Educación Nacional. (2017). Decreto 1421 de 2017. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=87040","Rodríguez, J., & Santiago, H. (2018). Sistema de matrículas y costos educativos. En Manual de gestión y administración educativa (pp. 322–334). Magisterio.","Secretaría de Educación del Distrito. (2017). Perfil de caracterización de la localidad de Tunjuelito. Alcaldía Mayor de Bogotá.","Secretaría de Educación del Distrito. (2018). Tunjuelito, referente de educación inclusiva. Red Académica.","Secretaría de Educación del Distrito. (2024). Caracterización del sector educativo en la localidad de Tunjuelito. Alcaldía Mayor de Bogotá."]}];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN Y FUNCIONES AUXILIARES
+    // =========================================================================
+    let pagesData = loadInitialPages();
+    let videoState = {"url":"https://www.youtube.com/watch?v=TBBh5qD3udw","localName":""};
+    let currentPage = 1;
+    let isEditMode = false;
+    let budgetChartInstance = null;
+    let projectionChartInstance = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadInitialPages() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 14) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.error('Error cargando páginas desde localStorage:', err);
+      }
+      return deepClone(DEFAULT_PAGES);
+    }
+
+    function loadInitialVideoState() {
+      try {
+        const saved = localStorage.getItem(VIDEO_STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (err) {
+        console.error('Error cargando estado de video:', err);
+      }
+      return { url: '', localName: '' };
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastMessage');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    // Escapa caracteres HTML para evitar inyección al exportar HTML
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Genera un bloque editable limpio
+    function editable(content, path, extraClasses = '') {
+      const attrs = isEditMode
+        ? `contenteditable="true" data-editable="true" data-path="${escapeHtml(path)}"`
+        : `data-editable="true" data-path="${escapeHtml(path)}"`;
+      return `<span ${attrs} class="${extraClasses}">${escapeHtml(content)}</span>`;
+    }
+
+    // =========================================================================
+    // 3. SINCRONIZACIÓN DE CAMBIOS EDITADOS EN TIEMPO REAL
+    // =========================================================================
+    function setValueByPath(obj, path, value) {
+      const parts = path.split('.');
+      let curr = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const key = parts[i];
+        curr = curr[key];
+        if (curr === undefined || curr === null) return;
+      }
+      curr[parts[parts.length - 1]] = value;
+    }
+
+    function syncDomEditsToState() {
+      const editables = document.querySelectorAll('#slideContainer [data-path]');
+      editables.forEach((el) => {
+        const path = el.getAttribute('data-path');
+        const pageIdx = currentPage - 1;
+        setValueByPath(pagesData[pageIdx], path, el.innerText.trim());
+      });
+    }
+
+    function saveToLocalStorage() {
+      try {
+        syncDomEditsToState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pagesData));
+        localStorage.setItem(VIDEO_STORAGE_KEY, JSON.stringify(videoState));
+        const nowStr = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+        const lastSavedEl = document.getElementById('lastSavedText');
+        if (lastSavedEl) {
+          lastSavedEl.textContent = `Guardado a las ${nowStr}`;
+        }
+        showToast('Cambios guardados en el navegador (localStorage).');
+      } catch (err) {
+        console.error('Error al guardar en localStorage:', err);
+        showToast('No fue posible guardar en localStorage (posible límite de espacio).');
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADO DE ÍNDICE Y CADA UNA DE LAS 14 PÁGINAS
+    // =========================================================================
+    function renderIndex() {
+      const listEl = document.getElementById('pageIndexList');
+      const selectEl = document.getElementById('quickPageSelect');
+      listEl.innerHTML = '';
+      selectEl.innerHTML = '';
+
+      pagesData.forEach((p, idx) => {
+        const pageNum = idx + 1;
+        const isActive = pageNum === currentPage;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 transition ${
+          isActive
+            ? 'bg-uniminutoBlue text-white font-bold shadow-sm'
+            : 'text-slate-700 hover:bg-slate-100 font-medium'
+        }`;
+        btn.innerHTML = `
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 ${
+            isActive ? 'bg-uniminutoGold text-slate-950' : 'bg-slate-200 text-slate-800'
+          }">${pageNum}</span>
+          <span class="truncate">${escapeHtml(p.navTitle)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          goToPage(pageNum);
+          if (window.innerWidth < 1024) {
+            document.getElementById('sidebarNav').classList.add('hidden');
+          }
+        });
+        listEl.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = pageNum;
+        opt.textContent = `Pág. ${pageNum} — ${p.navTitle}`;
+        if (isActive) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function renderSlide(pageNum) {
+      const p = pagesData[pageNum - 1];
+      const container = document.getElementById('slideContainer');
+
+      // Destruir instancias previas de Chart.js si existían
+      if (budgetChartInstance) {
+        budgetChartInstance.destroy();
+        budgetChartInstance = null;
+      }
+      if (projectionChartInstance) {
+        projectionChartInstance.destroy();
+        projectionChartInstance = null;
+      }
+
+      let bodyHtml = '';
+
+      if (pageNum === 1) {
+        bodyHtml = `
+          <div class="space-y-6">
+            <div class="bg-uniminutoBlue text-white rounded-2xl p-6 sm:p-8 border-b-8 border-uniminutoGold">
+              <p class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-2">
+                ${editable(p.badge, 'badge')}
+              </p>
+              <p class="text-sm font-semibold text-slate-200">
+                ${editable(p.institution, 'institution')} · ${editable(p.program, 'program')}
+              </p>
+              <h2 class="text-xl sm:text-3xl font-extrabold leading-tight mt-3 text-white">
+                ${editable(p.title, 'title')}
+              </h2>
+              <p class="text-sm sm:text-base text-amber-200 font-medium mt-3">
+                ${editable(p.subtitle, 'subtitle')}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-uniminutoBlue mb-3">
+                  Integrantes del Equipo
+                </h3>
+                <ul class="space-y-2 text-sm text-slate-800 font-medium">
+                  ${p.members.map((m, i) => `<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-inclusiveTeal"></span>${editable(m, `members.${i}`)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-3">
+                <div>
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-uniminutoBlue mb-2">
+                    Dirección Académica y Fecha
+                  </h3>
+                  <p class="text-sm text-slate-800"><strong>Docente:</strong> ${editable(p.teacher, 'teacher')}</p>
+                  <p class="text-sm text-slate-800 mt-1"><strong>Lugar y Fecha:</strong> ${editable(p.datePlace, 'datePlace')}</p>
+                </div>
+                <div class="text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-lg p-3">
+                  Usa el índice lateral o los botones <strong>Anterior / Siguiente</strong> para recorrer las 14 páginas del portafolio.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 2) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border-l-4 border-uniminutoBlue">
+              ${editable(p.lead, 'lead')}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              ${p.cards.map((c, idx) => `
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col gap-2">
+                  <h3 class="font-bold text-base text-inclusiveTeal">${editable(c.heading, `cards.${idx}.heading`)}</h3>
+                  <p class="text-sm text-slate-700 leading-relaxed">${editable(c.text, `cards.${idx}.text`)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 3) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-inclusiveTeal border border-teal-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${editable(p.intro, 'intro')}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${p.metrics.map((m, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <p class="text-xs font-bold uppercase text-slate-600">${editable(m.label, `metrics.${idx}.label`)}</p>
+                  <p class="text-xl sm:text-2xl font-extrabold text-uniminutoBlue mt-1">${editable(m.value, `metrics.${idx}.value`)}</p>
+                  <p class="text-xs text-inclusiveTeal font-semibold mt-1">${editable(m.note, `metrics.${idx}.note`)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+              <strong class="text-slate-950">Diagnóstico de la oferta actual:</strong> ${editable(p.findings, 'findings')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 4) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${editable(p.intro, 'intro')}
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${p.lines.map((l, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <h3 class="font-bold text-uniminutoBlue text-sm sm:text-base">${editable(l.name, `lines.${idx}.name`)}</h3>
+                  <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">${editable(l.detail, `lines.${idx}.detail`)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-sm text-slate-800">
+              ${editable(p.technicalNotes, 'technicalNotes')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 5) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700">${editable(p.intro, 'intro')}</p>
+            <div class="space-y-2.5">
+              ${p.norms.map((n, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3">
+                  <span class="text-xs sm:text-sm font-extrabold text-uniminutoBlue bg-amber-100 px-2.5 py-1 rounded-lg shrink-0">
+                    ${editable(n.code, `norms.${idx}.code`)}
+                  </span>
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    ${editable(n.desc, `norms.${idx}.desc`)}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 6) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-inclusiveTeal border border-teal-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <h3 class="font-bold text-base text-inclusiveTeal">Impactos Sociales Clave</h3>
+                <ul class="space-y-2.5 text-sm text-slate-700">
+                  ${p.socialImpacts.map((imp, idx) => `
+                    <li class="bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">
+                      ${editable(imp, `socialImpacts.${idx}`)}
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <h3 class="font-bold text-base text-uniminutoBlue">Aliados Estratégicos</h3>
+                <div class="space-y-2.5">
+                  ${p.allies.map((a, idx) => `
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                      <p class="font-bold text-sm text-slate-900">${editable(a.name, `allies.${idx}.name`)}</p>
+                      <p class="text-sm text-slate-700 mt-0.5">${editable(a.role, `allies.${idx}.role`)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 7) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ${editable(p.methodologyText, 'methodologyText')}
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${p.summaryStats.map((s, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <p class="text-[11px] font-bold uppercase text-slate-600">${editable(s.label, `summaryStats.${idx}.label`)}</p>
+                  <p class="text-sm sm:text-base font-extrabold text-uniminutoBlue mt-1">${editable(s.val, `summaryStats.${idx}.val`)}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p class="text-xs font-bold text-center text-slate-700 mb-2">Distribución Presupuesto Año 1 ($66.050.000 COP)</p>
+                <div class="h-56">
+                  <canvas id="budgetChartCanvas"></canvas>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-uniminutoBlue text-white">
+                    <tr>
+                      <th class="p-2.5">Categoría</th>
+                      <th class="p-2.5">Concepto / Rubro</th>
+                      <th class="p-2.5">Subtotal</th>
+                      <th class="p-2.5">Fuente</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    ${p.budgetRows.map((r, idx) => `
+                      <tr>
+                        <td class="p-2 font-semibold text-slate-800">${editable(r.cat, `budgetRows.${idx}.cat`)}</td>
+                        <td class="p-2 text-slate-700">${editable(r.item, `budgetRows.${idx}.item`)}</td>
+                        <td class="p-2 font-bold text-uniminutoBlue whitespace-nowrap">${editable(r.sub, `budgetRows.${idx}.sub`)}</td>
+                        <td class="p-2 text-slate-600">${editable(r.src, `budgetRows.${idx}.src`)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 8) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-inclusiveTeal border border-teal-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              ${editable(p.assumptions, 'assumptions')}
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${p.kpis.map((k, idx) => `
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                  <p class="text-xs font-bold text-emerald-900">${editable(k.label, `kpis.${idx}.label`)}</p>
+                  <p class="text-lg font-extrabold text-emerald-800 mt-1">${editable(k.value, `kpis.${idx}.value`)}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-uniminutoBlue text-white">
+                  <tr>
+                    <th class="p-2.5">Concepto Financiero (COP)</th>
+                    <th class="p-2.5">Año 1</th>
+                    <th class="p-2.5">Año 2 (+4,5% IPC)</th>
+                    <th class="p-2.5">Año 3 (+4,5% IPC)</th>
+                    <th class="p-2.5">Total 3 Años</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${p.projectionRows.map((r, idx) => {
+                    const isBoldRow = r.concept.includes('TOTAL') || r.concept.includes('FLUJO NETO');
+                    return `
+                      <tr class="${isBoldRow ? 'bg-slate-50 font-bold' : ''}">
+                        <td class="p-2 text-slate-900">${editable(r.concept, `projectionRows.${idx}.concept`)}</td>
+                        <td class="p-2 text-slate-800 whitespace-nowrap">${editable(r.y1, `projectionRows.${idx}.y1`)}</td>
+                        <td class="p-2 text-slate-800 whitespace-nowrap">${editable(r.y2, `projectionRows.${idx}.y2`)}</td>
+                        <td class="p-2 text-slate-800 whitespace-nowrap">${editable(r.y3, `projectionRows.${idx}.y3`)}</td>
+                        <td class="p-2 text-uniminutoBlue font-extrabold whitespace-nowrap">${editable(r.tot, `projectionRows.${idx}.tot`)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="text-xs font-bold text-center text-slate-700 mb-2">Proyección Financiera a 3 Años: Costos vs. Recursos/Ingresos (Millones COP)</p>
+              <div class="h-60">
+                <canvas id="projectionChartCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 9) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm text-slate-800 bg-amber-50 border-l-4 border-uniminutoGold p-4 rounded-r-xl leading-relaxed">
+              ${editable(p.strategySummary, 'strategySummary')}
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="space-y-3">
+                <h3 class="font-bold text-base text-uniminutoBlue">Fuentes Internas</h3>
+                ${p.internalSources.map((s, idx) => `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1">
+                    <p class="font-bold text-slate-900">${editable(s.source, `internalSources.${idx}.source`)}</p>
+                    <p class="text-emerald-800"><strong>Ventaja:</strong> ${editable(s.adv, `internalSources.${idx}.adv`)}</p>
+                    <p class="text-rose-800"><strong>Limitación:</strong> ${editable(s.lim, `internalSources.${idx}.lim`)}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="space-y-3">
+                <h3 class="font-bold text-base text-inclusiveTeal">Fuentes Externas</h3>
+                ${p.externalSources.map((s, idx) => `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm space-y-1">
+                    <p class="font-bold text-slate-900">${editable(s.source, `externalSources.${idx}.source`)}</p>
+                    <p class="text-emerald-800"><strong>Ventaja:</strong> ${editable(s.adv, `externalSources.${idx}.adv`)}</p>
+                    <p class="text-rose-800"><strong>Limitación:</strong> ${editable(s.lim, `externalSources.${idx}.lim`)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 10) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <div class="space-y-2.5">
+              ${p.stages.map((st, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                  <p class="font-bold text-sm text-uniminutoBlue">${editable(st.step, `stages.${idx}.step`)}</p>
+                  <p class="text-sm text-slate-700 mt-1 leading-relaxed">${editable(st.desc, `stages.${idx}.desc`)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+              ${editable(p.opportunities, 'opportunities')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 11) {
+        bodyHtml = `
+          <div class="space-y-4">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-inclusiveTeal border border-teal-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700">${editable(p.intro, 'intro')}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${p.mechanisms.map((mc, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-uniminutoBlue">${editable(mc.name, `mechanisms.${idx}.name`)}</h3>
+                    <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">${editable(mc.detail, `mechanisms.${idx}.detail`)}</p>
+                  </div>
+                  <p class="text-xs font-semibold text-inclusiveTeal bg-teal-50 px-2.5 py-1.5 rounded-lg border border-teal-100">
+                    Soportes: ${editable(mc.supports, `mechanisms.${idx}.supports`)}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 12) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700">${editable(p.intro, 'intro')}</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${p.pillars.map((pl, idx) => `
+                <div class="bg-slate-50 border-t-4 border-uniminutoBlue rounded-xl p-4 shadow-xs">
+                  <h3 class="font-bold text-base text-uniminutoBlue mb-2">${editable(pl.title, `pillars.${idx}.title`)}</h3>
+                  <p class="text-sm text-slate-700 leading-relaxed">${editable(pl.body, `pillars.${idx}.body`)}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm font-medium text-slate-900">
+              ${editable(p.condition, 'condition')}
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 13) {
+        const embedUrl = buildEmbedUrl(videoState.url);
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${editable(p.description, 'description')}
+            </p>
+
+            <!-- Controles para enlace de YouTube/Drive o archivo de video local -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                <div class="md:col-span-2">
+                  <label for="videoUrlInput" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                    Enlace del video (YouTube o Google Drive)
+                  </label>
+                  <input
+                    id="videoUrlInput"
+                    type="url"
+                    value="${escapeHtml(videoState.url || '')}"
+                    placeholder="https://www.youtube.com/watch?v=... o https://drive.google.com/file/d/.../view"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-uniminutoBlue"
+                  />
+                </div>
+                <div class="flex gap-2">
+                  <button
+                    id="applyVideoUrlBtn"
+                    type="button"
+                    class="w-full px-4 py-2 rounded-xl text-sm font-bold bg-uniminutoBlue hover:bg-blue-950 text-white transition"
+                  >
+                    Cargar enlace
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-xs text-slate-600">
+                <label class="inline-flex items-center gap-2 cursor-pointer font-semibold text-inclusiveTeal hover:underline">
+                  <span>📁 O seleccionar archivo de video local (MP4/WebM)</span>
+                  <input id="localVideoFileInput" type="file" accept="video/*" class="hidden" />
+                </label>
+                <span id="localVideoStatus">${videoState.localName ? `Archivo cargado en sesión: ${escapeHtml(videoState.localName)}` : 'Sin archivo local cargado'}</span>
+              </div>
+            </div>
+
+            <!-- Reproductor integrado -->
+            <div id="videoPlayerBox" class="bg-slate-950 text-white rounded-2xl overflow-hidden border border-slate-800 aspect-video flex items-center justify-center">
+              ${
+                embedUrl
+                  ? `<iframe src="${escapeHtml(embedUrl)}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video de presentación final del proyecto"></iframe>`
+                  : `<div class="p-6 text-center max-w-md space-y-2">
+                      <p class="text-lg font-bold text-amber-300">Espacio listo para el video (10 a 15 min)</p>
+                      <p class="text-xs sm:text-sm text-slate-300">Pega el enlace de YouTube o Google Drive arriba o carga un archivo de video local para previsualizarlo aquí.</p>
+                    </div>`
+              }
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-xs font-extrabold uppercase text-uniminutoBlue mb-2">Checklist del Anexo para el Video</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+                ${p.checklist.map((ch, idx) => `
+                  <div class="flex items-center gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>${editable(ch, `checklist.${idx}`)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pageNum === 14) {
+        bodyHtml = `
+          <div class="space-y-5">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-uniminutoBlue border border-blue-200">
+              ${editable(p.badge, 'badge')}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-uniminutoBlue">
+              ${editable(p.title, 'title')}
+            </h2>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <h3 class="font-bold text-base text-inclusiveTeal">Conclusiones</h3>
+              <ul class="space-y-2 text-sm text-slate-800">
+                ${p.conclusions.map((c, idx) => `
+                  <li class="bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">
+                    ${editable(c, `conclusions.${idx}`)}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <h3 class="font-bold text-base text-uniminutoBlue">Referencias (Normas APA)</h3>
+              <div class="max-h-60 overflow-y-auto custom-scroll pr-2 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                ${p.references.map((ref, idx) => `
+                  <p class="bg-white p-2.5 rounded-lg border border-slate-200 leading-relaxed">
+                    ${editable(ref, `references.${idx}`)}
+                  </p>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = bodyHtml;
+
+      // Inicializar gráficos si estamos en Página 7 o Página 8
+      if (pageNum === 7) initBudgetChart();
+      if (pageNum === 8) initProjectionChart();
+      if (pageNum === 13) bindVideoEvents();
+
+      // Actualizar indicador superior y estado de botones Anterior/Siguiente
+      document.getElementById('pageIndicatorTop').textContent = `Página ${pageNum} de 14`;
+      document.getElementById('prevPageBtn').disabled = pageNum === 1;
+      document.getElementById('nextPageBtn').disabled = pageNum === 14;
+    }
+
+    // =========================================================================
+    // 5. GRÁFICOS INTERACTIVOS CON CHART.JS (PÁGINAS 7 Y 8)
+    // =========================================================================
+    function initBudgetChart() {
+      const canvas = document.getElementById('budgetChartCanvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+      budgetChartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: [
+            'Equipamiento / CapEx (35,6%)',
+            'Talento Humano (35,4%)',
+            'Materiales e Insumos (22,0%)',
+            'Gestión y Contingencia (7,0%)',
+          ],
+          datasets: [
+            {
+              data: [23500000, 23400000, 14500000, 4650000],
+              backgroundColor: ['#0F294A', '#0F766E', '#EAB308', '#2563EB'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF',
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `$${Number(ctx.raw).toLocaleString('es-CO')} COP`,
+              },
+            },
+          },
+        },
+      });
+    }
+
+    function initProjectionChart() {
+      const canvas = document.getElementById('projectionChartCanvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+      projectionChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Año 1', 'Año 2 (+4,5% IPC)', 'Año 3 (+4,5% IPC)'],
+          datasets: [
+            {
+              label: 'Costos Totales (COP)',
+              data: [66050000, 46920500, 49031923],
+              backgroundColor: '#DC2626',
+              borderRadius: 6,
+            },
+            {
+              label: 'Recursos e Ingresos (COP)',
+              data: [67000000, 51985000, 58036825],
+              backgroundColor: '#0F766E',
+              borderRadius: 6,
+            },
+            {
+              label: 'Flujo Neto Anual (COP)',
+              data: [950000, 5064500, 9004902],
+              backgroundColor: '#EAB308',
+              borderRadius: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              ticks: {
+                callback: (val) => `$${(Number(val) / 1000000).toFixed(0)}M`,
+              },
+            },
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: $${Number(ctx.raw).toLocaleString('es-CO')} COP`,
+              },
+            },
+          },
+        },
+      });
+    }
+
+    // =========================================================================
+    // 6. SOPORTE DE VIDEO INTEGRADO (PÁGINA 13)
+    // =========================================================================
+    function buildEmbedUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const trimmed = rawUrl.trim();
+      // YouTube watch o youtu.be
+      const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch && ytMatch[1]) {
+        return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      }
+      // Google Drive /file/d/{id}/view
+      const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+      }
+      return trimmed;
+    }
+
+    function bindVideoEvents() {
+      const urlInput = document.getElementById('videoUrlInput');
+      const applyBtn = document.getElementById('applyVideoUrlBtn');
+      const fileInput = document.getElementById('localVideoFileInput');
+      const playerBox = document.getElementById('videoPlayerBox');
+      const statusSpan = document.getElementById('localVideoStatus');
+
+      if (applyBtn && urlInput) {
+        applyBtn.addEventListener('click', () => {
+          videoState.url = urlInput.value.trim();
+          videoState.localName = '';
+          localStorage.setItem(VIDEO_STORAGE_KEY, JSON.stringify(videoState));
+          const embed = buildEmbedUrl(videoState.url);
+          if (embed && playerBox) {
+            playerBox.innerHTML = `<iframe src="${escapeHtml(embed)}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video de presentación final del proyecto"></iframe>`;
+            showToast('Enlace de video cargado en la página 13.');
+          } else {
+            showToast('Ingresa un enlace válido de YouTube o Google Drive.');
+          }
+        });
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const objectUrl = URL.createObjectURL(file);
+          videoState.localName = file.name;
+          if (statusSpan) statusSpan.textContent = `Archivo cargado en sesión: ${file.name}`;
+          if (playerBox) {
+            playerBox.innerHTML = `<video src="${escapeHtml(objectUrl)}" controls class="w-full h-full object-contain"></video>`;
+          }
+          showToast(`Video local "${file.name}" listo para reproducir.`);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. NAVEGACIÓN, MODO EDICIÓN Y EXPORTACIÓN (HTML / JSON)
+    // =========================================================================
+    function goToPage(num) {
+      if (num < 1 || num > 14) return;
+      syncDomEditsToState();
+      currentPage = num;
+      renderIndex();
+      renderSlide(currentPage);
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+
+      const label = document.getElementById('editModeLabel');
+      const banner = document.getElementById('editBanner');
+      if (isEditMode) {
+        label.textContent = 'Modo Edición: ON';
+        banner.classList.remove('hidden');
+        showToast('Modo Edición activado: haz clic en cualquier texto para editar.');
+      } else {
+        syncDomEditsToState();
+        label.textContent = 'Modo Edición: OFF';
+        banner.classList.add('hidden');
+        showToast('Modo Edición desactivado.');
+      }
+      renderSlide(currentPage);
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportAsJson() {
+      syncDomEditsToState();
+      const payload = {
+        proyecto: 'Hacia la Accesibilidad y Diversificación Curricular de la Educación Media para Estudiantes con Discapacidad Visual',
+        institucion: 'UNIMINUTO - Maestría en Gerencia de las Instituciones Educativas (NRC 70476)',
+        fechaExportacion: new Date().toISOString(),
+        video: videoState,
+        paginas: pagesData,
+      };
+      downloadFile('portafolio_14_paginas_editado.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast('Archivo JSON descargado con las 14 páginas.');
+    }
+
+    // Genera una versión HTML autocontenida que incluye el estado actual editado embebido
+    function exportAsHtml() {
+      syncDomEditsToState();
+      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedPages = JSON.stringify(pagesData).replace(/</g, '\\u003c');
+      const serializedVideo = JSON.stringify(videoState).replace(/</g, '\\u003c');
+
+      docHtml = docHtml.replace(
+        /const DEFAULT_PAGES = \[[\s\S]*?\n    \];/,
+        `const DEFAULT_PAGES = ${serializedPages};`
+      );
+      docHtml = docHtml.replace(
+        /let videoState = loadInitialVideoState\(\);/,
+        `let videoState = ${serializedVideo};`
+      );
+
+      downloadFile('portafolio_interactivo_14_paginas_editado.html', docHtml, 'text/html;charset=utf-8');
+      showToast('Archivo HTML editado descargado correctamente.');
+    }
+
+    function resetToDefault() {
+      pagesData = deepClone(DEFAULT_PAGES);
+      videoState = { url: '', localName: '' };
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(VIDEO_STORAGE_KEY);
+      currentPage = 1;
+      renderIndex();
+      renderSlide(currentPage);
+      showToast('Portafolio restaurado a sus valores originales.');
+    }
+
+    // =========================================================================
+    // 8. INICIALIZACIÓN DE EVENTOS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderIndex();
+      renderSlide(currentPage);
+
+      document.getElementById('prevPageBtn').addEventListener('click', () => goToPage(currentPage - 1));
+      document.getElementById('nextPageBtn').addEventListener('click', () => goToPage(currentPage + 1));
+      document.getElementById('quickPageSelect').addEventListener('change', (e) => goToPage(Number(e.target.value)));
+
+      document.getElementById('editModeBtn').addEventListener('click', toggleEditMode);
+      document.getElementById('saveLocalBtn').addEventListener('click', saveToLocalStorage);
+      document.getElementById('exportHtmlBtn').addEventListener('click', exportAsHtml);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportAsJson);
+      document.getElementById('resetDefaultBtn').addEventListener('click', resetToDefault);
+
+      document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+        document.getElementById('sidebarNav').classList.toggle('hidden');
+      });
+
+      document.getElementById('closeToastBtn').addEventListener('click', () => {
+        document.getElementById('toastMessage').classList.add('hidden');
+      });
+    });
+  </script>
+
+</body></html>
